@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zapisz się na wydarzenie</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <a th:href="@{/main}" class="nav-btn nav-btn-secondary">Powrót</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner" style="max-width: 900px;">
+
+        <h1>Dostępne wydarzenia</h1>
+        <p>Wybierz wydarzenie i zapisz się na nie.</p>
+
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${wydarzenia != null and !wydarzenia.isEmpty()}" class="zajecia-container">
+            <div th:each="w : ${wydarzenia}" class="zajecia-card">
+                <div class="zajecia-info">
+                    <h3 th:text="${w.planWydarzenia}">Nazwa wydarzenia</h3>
+                    <p><strong>Placówka:</strong> <span th:text="${w.placowkiIdPlacowki.nazwa}">Nazwa placówki</span></p>
+                    <p th:if="${w.dataWydarzenia != null}">
+                        <strong>Data:</strong>
+                        <span th:text="${#temporals.format(w.dataWydarzenia, 'dd.MM.yyyy')}">01.01.2024</span>
+                    </p>
+                    <div th:if="${w.organizatorzy != null and !w.organizatorzy.isEmpty()}">
+                        <p th:with="org=${w.organizatorzy[0]}">
+                            <strong>Organizator:</strong>
+                            <span th:text="${org.nazwaOrganizatora}">Nazwa organizatora</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="wydarzenie-actions">
+                    <div class="cena-display">
+                        <strong>Cena:</strong>
+                        <span th:text="${w.cenaWejscia != 0 ? w.cenaWejscia + ' zł' : 'Darmowe'}">0 zł</span>
+                    </div>
+
+                    <div th:if="${juzZapisaneIds != null and juzZapisaneIds.contains(w.id)}"
+                         class="badge-zapisany-disabled">
+                        Zapisano
+                    </div>
+
+                    <!-- Jeśli płatne - przekieruj do płatności -->
+                    <form th:if="${w.cenaWejscia != null and w.cenaWejscia > 0}"
+                          th:unless="${juzZapisaneIds != null and juzZapisaneIds.contains(w.id)}"
+                          th:action="@{/wydarzenia/platnosc/{id}(id=${w.id})}" method="get" style="margin: 0;">
+                        <button type="submit" class="btn-zapisz">Zapisz się</button>
+                    </form>
+
+                    <!-- Jeśli darmowe - zapisz od razu -->
+                    <form th:if="${w.cenaWejscia == null or w.cenaWejscia == 0}"
+                          th:unless="${juzZapisaneIds != null and juzZapisaneIds.contains(w.id)}"
+                          th:action="@{/wydarzenia/zapisz}" method="post" style="margin: 0;">
+                        <input type="hidden" name="wydarzeniaId" th:value="${w.id}">
+                        <button type="submit" class="btn-zapisz">Zapisz się</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${wydarzenia == null or wydarzenia.isEmpty()}">
+            <p style="text-align: center; color: #666; padding: 40px;">Brak dostępnych wydarzeń w tym momencie.</p>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .wydarzenie-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-end;
+    }
+
+    .cena-display {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .cena-display strong {
+        color: #555;
+    }
+
+    .badge-zapisany-disabled {
+        background-color: #9e9e9e;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+</style>
+
+</body>
+</html>

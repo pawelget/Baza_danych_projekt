@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje wydarzenia</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+        </div>
+        <div class="nav-right">
+            <a th:href="@{/main}" class="nav-btn nav-btn-secondary">Powrót</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner" style="max-width: 900px;">
+
+        <h1>Moje wydarzenia</h1>
+        <p>Wydarzenia, na które jesteś zapisany/a.</p>
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- Powiadomienie o najbliższym wydarzeniu -->
+        <div th:if="${najblizszeWydarzenie != null}" class="alert alert-info" style="background: rgba(76,175,80,0.15); color: #2e7d32; border-color: rgba(76,175,80,0.35);">
+            <strong>📅 Zbliża się wydarzenie!</strong><br>
+            <span th:text="${'Wydarzenie: ' + najblizszeWydarzenie.planWydarzenia}"></span>
+            <span th:if="${dniDoWydarzenia == 0}"> - dziś!</span>
+            <span th:if="${dniDoWydarzenia == 1}"> - jutro</span>
+            <span th:if="${dniDoWydarzenia > 1}" th:text="${' - za ' + dniDoWydarzenia + ' dni'}"></span>
+        </div>
+
+        <div th:if="${mojeWydarzenia != null and !mojeWydarzenia.isEmpty()}" class="zajecia-container">
+            <div th:each="w : ${mojeWydarzenia}"
+                 class="zajecia-card"
+                 th:classappend="${najblizszeWydarzenie != null and w.id == najblizszeWydarzenie.id ? 'zajecia-card-blisko' : ''}">
+                <div class="zajecia-info">
+                    <h3 th:text="${w.planWydarzenia}">Nazwa wydarzenia</h3>
+                    <p><strong>Placówka:</strong> <span th:text="${w.placowkiIdPlacowki.nazwa}">Nazwa placówki</span></p>
+                    <p th:if="${w.dataWydarzenia != null}">
+                        <strong>Data:</strong>
+                        <span th:text="${#temporals.format(w.dataWydarzenia, 'dd.MM.yyyy')}">01.01.2024</span>
+                    </p>
+                    <div th:if="${w.organizatorzy != null and !w.organizatorzy.isEmpty()}">
+                        <p th:with="org=${w.organizatorzy[0]}">
+                            <strong>Organizator:</strong>
+                            <span th:text="${org.nazwaOrganizatora}">Nazwa organizatora</span>
+                        </p>
+                    </div>
+                    <div th:if="${w.przestrzenWydarzeniowa != null and !w.przestrzenWydarzeniowa.isEmpty()}">
+                        <p th:with="sala=${w.przestrzenWydarzeniowa[0]}">
+                            <strong>Sala:</strong>
+                            <span th:text="${sala.saleIdSali.numerSali}">101</span>
+                        </p>
+                    </div>
+
+                    <div th:if="${w.cenaWejscia != null}">
+                        <p>
+                            <strong>Cena:</strong>
+                            <span th:text="${w.cenaWejscia != 0 ? w.cenaWejscia + ' zł' : 'Darmowe'}">0 zł</span>
+                        </p>
+                    </div>
+
+                </div>
+                <div class="wydarzenie-actions">
+                    <div class="badge-zapisany">Zapisany/a</div>
+
+                    <form th:action="@{/wydarzenia/wypisz}" method="post" style="margin: 0;">
+                        <input type="hidden" name="wydarzeniaId" th:value="${w.id}">
+                        <button type="submit" class="btn-wypisz"
+                                onclick="return confirm('Na pewno chcesz się wypisać?');">
+                            Wypisz się
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${mojeWydarzenia == null or mojeWydarzenia.isEmpty()}">
+            <p style="text-align: center; color: #666; padding: 40px;">
+                Nie jesteś zapisany/a na żadne wydarzenia.<br>
+                <a th:href="@{/wydarzenia/zapiszSie}" style="color: #4CAF50; text-decoration: none; font-weight: 600;">Sprawdź dostępne wydarzenia</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

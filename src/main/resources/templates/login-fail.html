@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Logowanie nieudane</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f0f0;
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .error-popup {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            animation: popup-scale 0.4s ease-out forwards;
+        }
+
+        .error-svg {
+            width: 120px;
+            height: 120px;
+            display: block;
+            margin: 0 auto 15px auto;
+        }
+
+        /* czerwony okrąg */
+        .error-circle {
+            fill: none;
+            stroke: #dc3545;          /* czerwony */
+            stroke-width: 8;
+            stroke-linecap: round;
+
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            animation: drawCircleRed 0.8s ease-out forwards;
+        }
+
+        /* czerwony X */
+        .error-cross {
+            fill: none;
+            stroke: #dc3545;
+            stroke-width: 9;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: drawCross 0.5s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .error-popup p {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 0;
+            color: #dc3545;
+        }
+
+        @keyframes popup-scale {
+            from {
+                transform: scale(0.7);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes drawCircleRed {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        @keyframes drawCross {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+    <div class="error-popup">
+        <svg class="error-svg" viewBox="0 0 100 100">
+            <circle class="error-circle" cx="50" cy="50" r="45"/>
+            <path class="error-cross" d="M35 35 L65 65 M65 35 L35 65"/>
+        </svg>
+
+        <p>Nieprawidłowy email lub hasło.</p>
+    </div>
+</div>
+
+<script>
+    setTimeout(function () {
+        window.location.href = "/login";
+    }, 2500); // po 2,5 sekundy wróć na ekran logowania
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title><!DOCTYPE html>
+      <html lang="pl" xmlns:th="http://www.thymeleaf.org">
+      <head>
+      <meta charset="UTF-8">
+      <title th:text="${wydarzenie.id != null ? 'Edytuj wydarzenie' : 'Dodaj wydarzenie'}">Wydarzenie</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main_admin}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title" th:text="${wydarzenie.id != null ? 'Edytuj wydarzenie' : 'Dodaj wydarzenie'}">Wydarzenie</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/admin/wydarzenia}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner account-card">
+    <h1 th:text="${wydarzenie.id != null ? 'Edytuj wydarzenie' : 'Dodaj nowe wydarzenie'}">Wydarzenie</h1>
+
+    <div th:if="${error}" class="alert alert-error">
+      <span th:text="${error}"></span>
+    </div>
+
+    <form th:action="${wydarzenie.id != null ? '/admin/wydarzenia/' + wydarzenie.id + '/update' : '/admin/wydarzenia/save'}"
+          method="post">
+
+      <input type="hidden" th:if="${wydarzenie.id != null}" name="id" th:value="${wydarzenie.id}">
+
+      <label for="planWydarzenia">Nazwa wydarzenia *</label>
+      <input type="text" id="planWydarzenia" name="planWydarzenia" th:value="${wydarzenie.planWydarzenia}"
+             maxlength="200" required placeholder="np. Koncert jazzowy">
+
+      <label>Placówka</label>
+      <input type="text" th:value="${placowkaNazwa}" disabled
+             style="background-color: #f5f5f5; cursor: not-allowed;">
+      <input type="hidden" name="placowkaId" th:value="${placowkaId}">
+
+      <label for="dataWydarzenia">Data wydarzenia *</label>
+      <input type="date" id="dataWydarzenia" name="dataWydarzenia"
+             th:value="${wydarzenie.dataWydarzenia != null ? wydarzenie.dataWydarzenia : ''}"
+             required>
+
+      <label for="cenaWejscia">Cena wejścia (zł)</label>
+      <input type="number" id="cenaWejscia" name="cenaWejscia"
+             th:value="${wydarzenie.cenaWejscia != null ? wydarzenie.cenaWejscia : 0}"
+             min="0" placeholder="0 - wydarzenie darmowe">
+
+      <hr style="margin: 24px 0; border: none; border-top: 1px solid #e0e0e0;">
+      <h3 style="margin-bottom: 16px; color: #333;">Dane organizatora</h3>
+
+      <label for="nazwaOrganizatora">Organizator *</label>
+      <input type="text" id="nazwaOrganizatora" name="nazwaOrganizatora"
+             th:value="${organizator != null ? organizator.nazwaOrganizatora : ''}"
+             maxlength="20" required placeholder="Imię i nazwisko">
+
+      <label for="numerTelefonu">Numer telefonu *</label>
+      <input type="text" id="numerTelefonu" name="numerTelefonu"
+             th:value="${organizator != null ? organizator.numerTelefonu : ''}"
+             required pattern="[0-9]{9}" maxlength="9" minlength="9"
+             title="Numer telefonu musi mieć dokładnie 9 cyfr"
+             placeholder="123456789">
+
+      <label for="emailOrganizatora">Email organizatora (opcjonalnie)</label>
+      <input type="email" id="emailOrganizatora" name="emailOrganizatora"
+             th:value="${organizator != null ? organizator.email : ''}"
+             placeholder="email@example.com">
+
+      <label for="salaId">Sala (opcjonalnie)</label>
+      <select id="salaId" name="salaId">
+        <option value="">-- Bez przypisanej sali --</option>
+        <option th:each="s : ${sale}"
+                th:value="${s.id}"
+                th:text="'Sala ' + ${s.numerSali} + ' (pojemność: ' + ${s.pojemnosc} + ')'"
+                th:selected="${aktualnaSala != null and aktualnaSala.id == s.id}">
+        </option>
+      </select>
+
+      <button type="submit" th:text="${wydarzenie.id != null ? 'Zaktualizuj' : 'Dodaj wydarzenie'}">Zapisz</button>
+    </form>
+  </div>
+</section>
+
+</body>
+</html></title>
+</head>
+<body>
+
+</body>
+</html>

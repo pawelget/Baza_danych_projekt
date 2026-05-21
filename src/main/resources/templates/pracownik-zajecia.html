@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Zarządzaj zajęciami</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main_pracownik}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title">Zarządzaj zajęciami</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/pracownik/zajecia/dodaj}" class="nav-btn nav-btn-primary">+ Dodaj zajęcia</a>
+      <a th:href="@{/main_pracownik}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner" style="width: min(1400px, 96vw);">
+    <h1>Zajęcia</h1>
+
+    <div th:if="${success}" class="alert alert-success">
+      <span th:text="${success}"></span>
+    </div>
+
+    <div th:if="${error}" class="alert alert-error">
+      <span th:text="${error}"></span>
+    </div>
+
+    <div class="sql-table-wrap">
+      <table class="sql-table">
+        <thead>
+        <tr>
+          <th>Temat</th>
+          <th>Placówka</th>
+          <th>Data</th>
+          <th>Godziny</th>
+          <th>Prowadzący</th>
+          <th>Sala</th>
+          <th style="width:110px;text-align:center;">Akcje</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="z : ${zajecia}">
+          <td th:text="${z.temat}">-</td>
+          <td th:text="${z.placowkiIdPlacowki != null ? z.placowkiIdPlacowki.nazwa : '-'}">-</td>
+
+          <td th:if="${z.organizacjaZajec != null and !z.organizacjaZajec.isEmpty()}"
+              th:with="org=${z.organizacjaZajec[0]}"
+              th:text="${#temporals.format(org.godzinaRozpoczecia, 'dd.MM.yyyy')}">-</td>
+          <td th:if="${z.organizacjaZajec == null or z.organizacjaZajec.isEmpty()}">-</td>
+
+          <td th:if="${z.organizacjaZajec != null and !z.organizacjaZajec.isEmpty()}"
+              th:with="org=${z.organizacjaZajec[0]}">
+            <span th:text="${#temporals.format(org.godzinaRozpoczecia, 'HH:mm')}">-</span>
+            -
+            <span th:text="${#temporals.format(org.godzinaZakonczenia, 'HH:mm')}">-</span>
+          </td>
+          <td th:if="${z.organizacjaZajec == null or z.organizacjaZajec.isEmpty()}">-</td>
+
+          <td>
+            <span th:if="${z.organizacjaZajec != null and !z.organizacjaZajec.isEmpty()}"
+                  th:with="org=${z.organizacjaZajec[0]}">
+              <span th:if="${org.pracownicyIdPracownika != null}">
+                <span th:text="${org.pracownicyIdPracownika.imie}"></span>
+                <span th:text="' ' + ${org.pracownicyIdPracownika.nazwisko}"></span>
+              </span>
+              <span th:if="${org.pracownicyIdPracownika == null}">-</span>
+            </span>
+            <span th:if="${z.organizacjaZajec == null or z.organizacjaZajec.isEmpty()}">-</span>
+          </td>
+
+          <td>
+            <span th:if="${z.saleZajeciowe != null and !z.saleZajeciowe.isEmpty()}"
+                  th:with="salaZaj=${z.saleZajeciowe[0]}">
+              <span th:if="${salaZaj.saleIdSali != null}">
+                <span th:text="'Sala ' + ${salaZaj.saleIdSali.numerSali}"></span>
+              </span>
+              <span th:if="${salaZaj.saleIdSali == null}">-</span>
+            </span>
+            <span th:if="${z.saleZajeciowe == null or z.saleZajeciowe.isEmpty()}">-</span>
+          </td>
+
+          <td class="row-actions">
+            <a th:href="@{/pracownik/zajecia/{id}/edit(id=${z.id})}" class="icon-btn icon-edit" title="Edytuj">✏️</a>
+
+            <form th:action="@{/pracownik/zajecia/{id}/delete(id=${z.id})}" method="post" style="display:inline;">
+              <button type="submit" class="icon-btn icon-delete"
+                      onclick="return confirm('Na pewno usunąć zajęcia? (mogą istnieć zapisy uczestników)');"
+                      title="Usuń zajęcia">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

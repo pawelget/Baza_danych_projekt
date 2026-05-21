@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Użytkownicy</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title">Użytkownicy</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/main_admin}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner" style="width: min(1200px, 96vw);">
+    <h1>Użytkownicy</h1>
+
+    <div class="sql-table-wrap">
+      <table class="sql-table">
+        <thead>
+        <tr>
+          <th>Email</th>
+          <th>Rola</th>
+          <th>Imię</th>
+          <th>Nazwisko</th>
+          <th>Telefon</th>
+          <th>Placówka</th>
+          <th style="width: 110px; text-align:center;">Akcje</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="u : ${uzytkownicy}">
+          <td th:text="${u.email}">email</td>
+          <td th:text="${u.rola}">ROLE_KLIENT</td>
+
+          <td th:text="${u.klient != null ? u.klient.imie : '-'}">-</td>
+          <td th:text="${u.klient != null ? u.klient.nazwisko : '-'}">-</td>
+          <td th:text="${u.klient != null ? u.klient.numerTelefonu : '-'}">-</td>
+          <td th:text="${(u.klient != null and u.klient.placowkiIdPlacowki != null) ? u.klient.placowkiIdPlacowki.nazwa : '-'}">-</td>
+
+          <td class="row-actions">
+            <a th:href="@{/admin/uzytkownicy/{id}/edit(id=${u.id})}"
+               class="icon-btn icon-edit" title="Edytuj">✏️</a>
+
+            <!-- Dla użytkowników NIE będących adminami -->
+            <form th:if="${u.rola != 'ROLE_ADMIN'}"
+                  th:action="@{/admin/uzytkownicy/{id}/delete(id=${u.id})}"
+                  method="post" style="display:inline;">
+              <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}"/>
+              <button type="submit"
+                      class="icon-btn icon-delete"
+                      onclick="return confirm('Na pewno usunąć konto użytkownika?')"
+                      title="Usuń">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+            </form>
+
+            <!-- Dla adminów - wyłączony przycisk -->
+            <form th:if="${u.rola == 'ROLE_ADMIN'}"
+                  style="display:inline;">
+              <button type="button"
+                      class="icon-btn icon-delete icon-disabled"
+                      disabled
+                      title="Nie można usunąć konta administratora">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

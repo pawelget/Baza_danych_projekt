@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title th:text="${zajecia.id != null ? 'Edytuj zajęcia' : 'Dodaj zajęcia'}">Zajęcia</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main-pracownik}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title" th:text="${zajecia.id != null ? 'Edytuj zajęcia' : 'Dodaj zajęcia'}">Zajęcia</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/pracownik/zajecia}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner account-card">
+    <h1 th:text="${zajecia.id != null ? 'Edytuj zajęcia' : 'Dodaj nowe zajęcia'}">Zajęcia</h1>
+
+    <div th:if="${error}" class="alert alert-error">
+      <span th:text="${error}"></span>
+    </div>
+
+    <form th:action="${zajecia.id != null ? '/pracownik/zajecia/' + zajecia.id + '/update' : '/pracownik/zajecia/save'}"
+          method="post">
+
+      <input type="hidden" th:if="${zajecia.id != null}" name="id" th:value="${zajecia.id}">
+
+      <label for="temat">Temat zajęć *</label>
+      <input type="text" id="temat" name="temat" th:value="${zajecia.temat}"
+             maxlength="20" required placeholder="np. Judo">
+
+      <label>Placówka</label>
+      <input type="text" th:value="${placowkaNazwa}" disabled
+             style="background-color: #f5f5f5; cursor: not-allowed;">
+      <input type="hidden" name="placowkaId" th:value="${placowkaId}">
+
+      <hr style="margin: 24px 0; border: none; border-top: 1px solid #e0e0e0;">
+      <h3 style="margin-bottom: 16px; color: #333;">Organizacja zajęć</h3>
+
+      <label for="godzinaRozpoczecia">Data i godzina rozpoczęcia *</label>
+      <input type="datetime-local" id="godzinaRozpoczecia" name="godzinaRozpoczecia"
+             th:value="${organizacja != null ? #temporals.format(organizacja.godzinaRozpoczecia, 'yyyy-MM-dd''T''HH:mm') : ''}"
+             required>
+
+      <label for="godzinaZakonczenia">Godzina zakończenia *</label>
+      <input type="datetime-local" id="godzinaZakonczenia" name="godzinaZakonczenia"
+             th:value="${organizacja != null ? #temporals.format(organizacja.godzinaZakonczenia, 'yyyy-MM-dd''T''HH:mm') : ''}"
+             required>
+
+      <label for="pracownikDisplay">Prowadzący *</label>
+      <input type="text" id="pracownikDisplay"
+             th:value="${zalogowanyPracownik.imie + ' ' + zalogowanyPracownik.nazwisko}"
+             disabled readonly
+             style="background-color: #f5f5f5; cursor: not-allowed;">
+
+      <!-- Ukryte pole z ID pracownika -->
+      <input type="hidden" name="pracownikId" th:value="${zalogowanyPracownik.id}">
+
+      <label for="salaId">Sala (opcjonalnie)</label>
+      <select id="salaId" name="salaId">
+        <option value="">-- Bez przypisanej sali --</option>
+        <option th:each="s : ${sale}"
+                th:value="${s.id}"
+                th:text="'Sala ' + ${s.numerSali} + ' (pojemność: ' + ${s.pojemnosc} + ')'"
+                th:selected="${aktualnaSala != null and aktualnaSala.id == s.id}">
+        </option>
+      </select>
+
+      <button type="submit" th:text="${zajecia.id != null ? 'Zaktualizuj' : 'Dodaj zajęcia'}">Zapisz</button>
+    </form>
+  </div>
+</section>
+
+<script>
+  const start = document.getElementById('godzinaRozpoczecia');
+  const end = document.getElementById('godzinaZakonczenia');
+
+  function syncMinEnd() {
+    if (start.value) {
+      end.min = start.value;
+      if (end.value && end.value <= start.value) end.value = "";
+    }
+  }
+
+  start.addEventListener('change', syncMinEnd);
+  syncMinEnd();
+
+  document.querySelector('form').addEventListener('submit', (e) => {
+    if (start.value && end.value && end.value <= start.value) {
+      e.preventDefault();
+      alert("Godzina zakończenia musi być późniejsza niż rozpoczęcia.");
+    }
+  });
+</script>
+
+</body>
+</html>

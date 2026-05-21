@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Płatność</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+            <span class="site-title">Płatność</span>
+        </div>
+
+        <div class="nav-right">
+            <a th:href="@{/wydarzenia/zapiszSie}" class="nav-btn nav-btn-secondary">Powrót</a>
+            <a th:href="@{/logout}" class="nav-btn nav-btn-secondary">Wyloguj</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner" style="max-width: 600px;">
+
+        <h1>Potwierdzenie płatności</h1>
+        <p>Aby zapisać się na wydarzenie, potwierdź płatność.</p>
+
+        <div class="platnosc-card">
+            <div class="wydarzenie-szczegoly">
+                <h2 th:text="${wydarzenie.planWydarzenia}">Nazwa wydarzenia</h2>
+                <p><strong>Placówka:</strong> <span th:text="${wydarzenie.placowkiIdPlacowki.nazwa}">Placówka</span></p>
+                <p th:if="${wydarzenie.dataWydarzenia != null}">
+                    <strong>Data:</strong>
+                    <span th:text="${#temporals.format(wydarzenie.dataWydarzenia, 'dd.MM.yyyy')}">01.01.2024</span>
+                </p>
+            </div>
+
+            <div class="kwota-platnosci">
+                <span class="label">Kwota do zapłaty:</span>
+                <span class="kwota" th:text="${wydarzenie.cenaWejscia + ' zł'}">50 zł</span>
+            </div>
+
+            <div class="dane-platnika">
+                <h3>Dane płatnika</h3>
+                <p><strong>Imię i nazwisko:</strong> <span th:text="${klient.imie + ' ' + klient.nazwisko}">Jan Kowalski</span></p>
+                <p><strong>Email:</strong> <span th:text="${klient.email}">email@example.com</span></p>
+            </div>
+
+            <form th:action="@{/wydarzenia/platnosc/potwierdz}" method="post">
+                <input type="hidden" name="wydarzeniaId" th:value="${wydarzenie.id}">
+
+                <div class="payment-info">
+                    <p style="color: #666; font-size: 14px; text-align: center; margin-bottom: 20px;">
+                        ℹ️ To jest symulacja płatności. W rzeczywistej aplikacji tutaj byłaby integracja z systemem płatności.
+                    </p>
+                </div>
+
+                <button type="submit" class="btn-zaplac">💳 Zapłać i zapisz się</button>
+            </form>
+
+            <a th:href="@{/wydarzenia/zapiszSie}" class="btn-anuluj">Anuluj</a>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .platnosc-card {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+
+    .wydarzenie-szczegoly {
+        border-bottom: 2px solid #e5e5e5;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+    }
+
+    .wydarzenie-szczegoly h2 {
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 24px;
+    }
+
+    .wydarzenie-szczegoly p {
+        margin: 8px 0;
+        color: #666;
+        text-align: left;
+    }
+
+    .kwota-platnosci {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .kwota-platnosci .label {
+        font-size: 16px;
+        font-weight: 600;
+        color: #555;
+    }
+
+    .kwota-platnosci .kwota {
+        font-size: 32px;
+        font-weight: 700;
+        color: #4CAF50;
+    }
+
+    .dane-platnika {
+        border-top: 1px solid #e5e5e5;
+        padding-top: 20px;
+        margin-bottom: 25px;
+    }
+
+    .dane-platnika h3 {
+        margin: 0 0 15px 0;
+        font-size: 18px;
+        color: #333;
+    }
+
+    .dane-platnika p {
+        margin: 8px 0;
+        color: #666;
+        text-align: left;
+    }
+
+    .payment-info {
+        border: 2px dashed #4CAF50;
+        padding: 15px;
+        border-radius: 10px;
+        background: rgba(76, 175, 80, 0.05);
+    }
+
+    .btn-zaplac {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, #4CAF50, #43a047);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+        box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+
+    .btn-zaplac:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(76, 175, 80, 0.4);
+    }
+
+    .btn-anuluj {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #666;
+        text-decoration: none;
+        font-weight: 600;
+        transition: color 0.2s;
+    }
+
+    .btn-anuluj:hover {
+        color: #333;
+    }
+</style>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edytuj dane</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" class="logo">
+            </a>
+            <span class="site-title">Edytuj dane</span>
+        </div>
+
+        <div class="nav-right">
+            <a th:href="@{/moje-dane}" class="nav-btn nav-btn-secondary">Powrót</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+
+        <h1>Edytuj swoje dane</h1>
+
+        <form th:action="@{/edycja-danych}" method="post" class="account-card">
+
+            <label for="imie">Imię</label>
+            <input type="text" id="imie" name="imie"
+                   th:value="${klient.imie}" required>
+
+            <label for="nazwisko">Nazwisko</label>
+            <input type="text" id="nazwisko" name="nazwisko"
+                   th:value="${klient.nazwisko}" required>
+
+            <label for="numerTelefonu">Telefon</label>
+            <input type="text" id="numerTelefonu" name="numerTelefonu"
+                   th:value="${klient.numerTelefonu}">
+
+            <button type="submit">Zapisz zmiany</button>
+
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

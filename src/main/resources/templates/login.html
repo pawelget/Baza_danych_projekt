@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logowanie</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a th:href="@{/index}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+            </a>
+            <span class="site-title">Logowanie</span>
+        </div>
+        <div class="nav-right">
+            <a th:href="@{/rejestracja}" class="nav-btn nav-btn-secondary">Rejestracja</a>
+            <a th:href="@{/index}" class="nav-btn nav-btn-secondary">Strona główna</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+
+        <h1>Zaloguj się</h1>
+        <p>Podaj email i hasło.</p>
+
+        <div th:if="${msg}" class="alert alert-success" th:text="${msg}"></div>
+
+        <div th:if="${param.error}" class="alert alert-error">
+            Nieprawidłowy email lub hasło.
+        </div>
+
+        <div th:if="${param.emailChanged}" class="alert alert-info">
+            Zmieniono email. Zaloguj się ponownie.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="account-card">
+
+            <label for="username">Email</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Hasło</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit">Zaloguj</button>
+
+            <p style="margin-top:12px;">
+                <a th:href="@{/rejestracja}">Nie mam konta – rejestracja</a>
+            </p>
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

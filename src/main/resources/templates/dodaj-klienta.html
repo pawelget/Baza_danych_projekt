@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dodaj klienta</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+            </a>
+            <span class="site-title">Dodaj klienta</span>
+        </div>
+
+        <div class="nav-right">
+            <a th:href="@{/main_admin}" class="nav-btn nav-btn-secondary">Powrót</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+
+        <h1>Dodaj nowego klienta</h1>
+        <p>Utworzysz klienta i konto do logowania (hasło tymczasowe pokaże się po zapisaniu).</p>
+
+        <div th:if="${sukces}" class="alert alert-success" th:text="${sukces}"></div>
+
+        <div th:if="${tempHaslo}" class="alert alert-info">
+            <b>Hasło tymczasowe:</b> <span th:text="${tempHaslo}"></span>
+            <div style="margin-top:6px;">Przekaż je klientowi. Po zalogowaniu warto je zmienić.</div>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <form th:action="@{/klienci/dodaj}" method="post" class="account-card">
+
+            <label for="imie">Imię *</label>
+            <input type="text" id="imie" name="imie" required minlength="2">
+
+            <label for="nazwisko">Nazwisko *</label>
+            <input type="text" id="nazwisko" name="nazwisko" required minlength="2">
+
+            <label for="numerTelefonu">Numer telefonu *</label>
+            <input type="text" id="numerTelefonu" name="numerTelefonu"
+                   required pattern="[0-9]{9}" maxlength="9" minlength="9"
+                   title="Numer telefonu musi mieć dokładnie 9 cyfr">
+
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required>
+
+            <label>Placówka</label>
+            <input type="text" th:value="${placowkaNazwa}" disabled>
+            <input type="hidden" name="placowkaId" th:value="${placowkaId}">
+
+            <button type="submit">Dodaj klienta</button>
+        </form>
+
+    </div>
+</section>
+
+</body>
+</html>

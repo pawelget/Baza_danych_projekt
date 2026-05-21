@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje dane</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+            <span class="site-title">Moje dane</span>
+        </div>
+
+        <div class="nav-right">
+            <a th:href="@{/main}" class="nav-btn nav-btn-secondary">Powrót</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+
+        <h1>Moje dane</h1>
+
+        <div th:if="${success}" class="alert alert-success">
+            <span th:text="${success}"></span>
+        </div>
+
+        <div th:if="${klient != null}" class="data-card">
+            <p><strong>Imię:</strong> <span th:text="${klient.imie}"></span></p>
+            <p><strong>Nazwisko:</strong> <span th:text="${klient.nazwisko}"></span></p>
+            <p><strong>Telefon:</strong> <span th:text="${klient.numerTelefonu}"></span></p>
+            <a th:href="@{/edycja-danych}" class="nav-btn nav-btn-primary" style="margin-top:20px; display:inline-block;">
+                Edytuj dane
+            </a>
+
+        </div>
+
+        <div th:if="${klient == null}">
+            <p>Nie znaleziono danych użytkownika.</p>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Klienci</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title">Klienci</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/main_admin}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner" style="width: min(1200px, 96vw);">
+    <h1>Klienci</h1>
+
+    <div class="sql-table-wrap">
+      <table class="sql-table">
+        <thead>
+        <tr>
+          <th>Imię</th>
+          <th>Nazwisko</th>
+          <th>Telefon</th>
+          <th>Email</th>
+          <th>Placówka</th>
+          <th>Konto</th>
+          <th style="width:110px;text-align:center;">Akcje</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="k : ${klienci}">
+          <td th:text="${k.imie}">-</td>
+          <td th:text="${k.nazwisko}">-</td>
+          <td th:text="${k.numerTelefonu}">-</td>
+          <td th:text="${k.email}">-</td>
+          <td th:text="${k.placowkiIdPlacowki != null ? k.placowkiIdPlacowki.nazwa : '-'}">-</td>
+
+          <td>
+            <span th:if="${maKonto[k.id]}" class="badge badge-yes">TAK</span>
+            <span th:if="${!maKonto[k.id]}" class="badge badge-no">NIE</span>
+          </td>
+
+          <td class="row-actions">
+            <a th:href="@{/admin/klienci/{id}/edit(id=${k.id})}" class="icon-btn icon-edit" title="Edytuj">✏️</a>
+
+            <form th:action="@{/admin/klienci/{id}/delete(id=${k.id})}" method="post" style="display:inline;">
+              <button type="submit" class="icon-btn icon-delete"
+                      onclick="return confirm('Na pewno usunąć klienta? (mogą istnieć powiązania)');"
+                      title="Usuń klienta">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                     viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </button>
+            </form>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

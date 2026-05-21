@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel admina</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<!-- PARALLAX BACKGROUND -->
+<div class="parallax-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="top-nav">
+    <div class="nav-container">
+
+        <!-- LEWA STRONA -->
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+            <span class="site-title">Baza Domów Kultury</span>
+        </div>
+
+        <!-- PRAWA STRONA (TYLKO NAWIGACJA) -->
+        <div class="nav-right">
+            <a th:href="@{/logout}" class="nav-btn nav-btn-secondary">Wyloguj</a>
+        </div>
+
+    </div>
+</nav>
+
+<!-- GŁÓWNA TREŚĆ -->
+<section class="hero">
+    <div class="hero-inner">
+
+        <h1>Panel admina</h1>
+        <p>Jesteś zalogowany jako <span style="color: black;"><b>ADMIN</b></span>.</p>
+
+        <!-- PRZYCISK CENTRALNY -->
+        <div class="admin-actions">
+
+            <a th:href="@{/klienci/dodaj}"
+               class="admin-btn admin-btn-primary">
+                Dodaj klienta
+            </a>
+
+            <a th:href="@{/admin/uzytkownicy}"
+               class="admin-btn admin-btn-primary">
+                Pokaż listę użytkowników
+            </a>
+
+            <a th:href="@{/admin/klienci}"
+               class="admin-btn admin-btn-primary">
+                Pokaż listę klientów
+            </a>
+
+            <a th:href="@{/admin/zajecia}" class="admin-btn admin-btn-primary">Zarządzaj zajęciami</a>
+
+            <a th:href="@{/admin/wydarzenia}" class="admin-btn admin-btn-primary">Zarządzaj wydarzeniami</a>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

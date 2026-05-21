@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Zarządzaj wydarzeniami</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main-pracownik}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title">Zarządzaj wydarzeniami</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/pracownik/wydarzenia/dodaj}" class="nav-btn nav-btn-primary">Dodaj wydarzenie</a>
+      <a th:href="@{/main_pracownik}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner" style="max-width: 1200px;">
+
+    <h1>Lista wydarzeń</h1>
+    <p>Zarządzaj wydarzeniami w systemie.</p>
+
+    <div th:if="${success}" class="alert alert-success">
+      <span th:text="${success}"></span>
+    </div>
+
+    <div th:if="${error}" class="alert alert-error">
+      <span th:text="${error}"></span>
+    </div>
+
+    <div th:if="${wydarzenia != null and !wydarzenia.isEmpty()}" class="zajecia-container">
+      <div th:each="w : ${wydarzenia}" class="zajecia-card">
+        <div class="zajecia-info">
+          <h3 th:text="${w.planWydarzenia}">Nazwa wydarzenia</h3>
+          <p><strong>Placówka:</strong> <span th:text="${w.placowkiIdPlacowki.nazwa}">Placówka</span></p>
+          <p th:if="${w.dataWydarzenia != null}">
+            <strong>Data:</strong>
+            <span th:text="${#temporals.format(w.dataWydarzenia, 'dd.MM.yyyy')}">01.01.2024</span>
+          </p>
+          <p><strong>Cena:</strong>
+            <span th:text="${w.cenaWejscia != 0 ? w.cenaWejscia + ' zł' : 'Darmowe'}">0 zł</span>
+          </p>
+          <div th:if="${w.organizatorzy != null and !w.organizatorzy.isEmpty()}">
+            <p th:with="org=${w.organizatorzy[0]}">
+              <strong>Organizator:</strong> <span th:text="${org.nazwaOrganizatora}">Organizator</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="zajecia-actions">
+          <a th:href="@{/pracownik/wydarzenia/{id}/edit(id=${w.id})}" class="btn-edit">Edytuj</a>
+
+          <form th:action="@{/pracownik/wydarzenia/{id}/delete(id=${w.id})}" method="post"
+                onsubmit="return confirm('Czy na pewno chcesz usunąć to wydarzenie?');"
+                style="margin: 0;">
+            <button type="submit" class="btn-delete">Usuń</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div th:if="${wydarzenia == null or wydarzenia.isEmpty()}">
+      <p style="text-align: center; color: #666; padding: 40px;">
+        Brak wydarzeń w systemie.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

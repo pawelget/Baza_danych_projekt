@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zarządzaj kontem</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+
+    <div class="nav-left">
+      <a th:href="@{/main}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title">Zarządzaj kontem</span>
+    </div>
+
+    <div class="nav-right">
+      <a th:href="@{/main_user}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <h1>Ustawienia konta</h1>
+    <p>Zmień email lub hasło. Aby zapisać zmiany, podaj stare hasło.</p>
+
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${info}" class="alert alert-info" th:text="${info}"></div>
+
+    <form th:action="@{/konto}" method="post" class="account-card">
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" th:value="${email}" required>
+
+      <label for="stareHaslo">Stare hasło *</label>
+      <input type="password" id="stareHaslo" name="stareHaslo" required>
+
+      <label for="noweHaslo">Nowe hasło (opcjonalnie)</label>
+      <input type="password" id="noweHaslo" name="noweHaslo" placeholder="min. 8 znaków, jedna duża litera i 1 znak specjalny">
+
+      <label for="noweHaslo2">Powtórz nowe hasło</label>
+      <input type="password" id="noweHaslo2" name="noweHaslo2">
+
+      <button type="submit">Zapisz zmiany</button>
+    </form>
+
+  </div>
+</section>
+
+</body>
+</html>

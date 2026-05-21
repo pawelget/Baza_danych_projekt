@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edycja użytkownika</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title">Edycja użytkownika</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/admin/uzytkownicy}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <h1>Edycja użytkownika</h1>
+
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <form th:action="@{/admin/uzytkownicy/{id}/edit(id=${u.id})}" method="post" class="account-card">
+
+      <label>Email</label>
+      <input type="email" name="email" th:value="${u.email}" required>
+
+      <label>Rola</label>
+      <select name="rola">
+        <option th:value="ROLE_KLIENT" th:selected="${u.rola == 'ROLE_KLIENT'}">ROLE_KLIENT</option>
+        <option th:value="ROLE_KLIENT" th:selected="${u.rola == 'ROLE_PRACOWNIK'}">ROLE_KLIENT</option>
+        <option th:value="ROLE_ADMIN" th:selected="${u.rola == 'ROLE_ADMIN'}">ROLE_ADMIN</option>
+      </select>
+
+      <hr style="margin: 16px 0; border: none; border-top: 1px solid rgba(0,0,0,0.08);">
+
+      <p style="margin: 0 0 10px 0;"><b>Reset hasła (opcjonalnie)</b></p>
+
+      <label>Nowe hasło</label>
+      <input type="password" name="noweHaslo" placeholder="min. 8 znaków">
+
+      <label>Powtórz nowe hasło</label>
+      <input type="password" name="noweHaslo2">
+
+      <button type="submit">Zapisz</button>
+    </form>
+
+  </div>
+</section>
+
+</body>
+</html>

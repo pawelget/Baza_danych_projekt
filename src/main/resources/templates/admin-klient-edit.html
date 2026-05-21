@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Edycja klienta</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+  <div class="nav-container">
+    <div class="nav-left">
+      <a th:href="@{/main}">
+        <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+      </a>
+      <span class="site-title">Edycja klienta</span>
+    </div>
+    <div class="nav-right">
+      <a th:href="@{/admin/klienci}" class="nav-btn nav-btn-secondary">Powrót</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+
+    <h1>Edycja klienta</h1>
+
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <form th:action="@{/admin/klienci/{id}/edit(id=${k.id})}" method="post" class="account-card">
+      <label>Imię</label>
+      <input type="text" name="imie" th:value="${k.imie}" required>
+
+      <label>Nazwisko</label>
+      <input type="text" name="nazwisko" th:value="${k.nazwisko}" required>
+
+      <label>Telefon</label>
+      <input type="text" name="numerTelefonu" th:value="${k.numerTelefonu}" required>
+
+      <label>Email</label>
+      <input type="email" name="email" th:value="${k.email}">
+
+      <label>Placówka</label>
+      <select name="placowkaId" required>
+        <option th:each="p : ${placowki}"
+                th:value="${p.id}"
+                th:selected="${k.placowkiIdPlacowki != null and k.placowkiIdPlacowki.id == p.id}"
+                th:text="${p.nazwa}">
+        </option>
+      </select>
+
+      <button type="submit">Zapisz</button>
+    </form>
+
+  </div>
+</section>
+
+</body>
+</html>

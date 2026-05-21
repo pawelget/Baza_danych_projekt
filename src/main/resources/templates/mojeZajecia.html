@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje zajęcia</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+         </div>
+        <div class="nav-right">
+            <a th:href="@{/main}" class="nav-btn nav-btn-secondary">Powrót</a>
+        </div>
+
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner" style="max-width: 900px;">
+
+        <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <!-- DODANE - Powiadomienie o najbliższych zajęciach -->
+        <div th:if="${najblizszeZajecia != null}" class="alert alert-info" style="background: rgba(76,175,80,0.15); color: #2e7d32; border-color: rgba(76,175,80,0.35);">
+            <strong>⏰ Zbliżają się zajęcia!</strong><br>
+            <span th:text="${'Zajęcia: ' + najblizszeZajecia.temat}"></span>
+            <span th:if="${dniDoZajec == 0}"> - dziś!</span>
+            <span th:if="${dniDoZajec == 1}"> - jutro</span>
+            <span th:if="${dniDoZajec > 1}" th:text="${' - za ' + dniDoZajec + ' dni'}"></span>
+        </div>
+
+        <h1>Moje zajęcia</h1>
+        <p>Zajęcia, na które jesteś zapisany/a.</p>
+
+        <div th:if="${mojeZajecia != null and !mojeZajecia.isEmpty()}" class="zajecia-container">
+            <div th:each="z : ${mojeZajecia}"
+                 class="zajecia-card"
+                 th:classappend="${najblizszeZajecia != null and z.id == najblizszeZajecia.id ? 'zajecia-card-blisko' : ''}">
+                <div class="zajecia-info">
+                    <h3 th:text="${z.temat}">Temat zajęć</h3>
+                    <p><strong>Placówka:</strong> <span th:text="${z.placowkiIdPlacowki.nazwa}">Nazwa placówki</span></p>
+                    <div th:if="${z.organizacjaZajec != null and !z.organizacjaZajec.isEmpty()}">
+                        <p th:with="org=${z.organizacjaZajec[0]}">
+                            <strong>Data:</strong>
+                            <span th:text="${#temporals.format(org.godzinaRozpoczecia, 'dd.MM.yyyy')}">01.01.2024</span>
+                        </p>
+                        <p th:with="org=${z.organizacjaZajec[0]}">
+                            <strong>Godziny:</strong>
+                            <span th:text="${#temporals.format(org.godzinaRozpoczecia, 'HH:mm')}">14:00</span>
+                            -
+                            <span th:text="${#temporals.format(org.godzinaZakonczenia, 'HH:mm')}">16:00</span>
+                        </p>
+                    </div>
+                    <div th:if="${z.saleZajeciowe != null and !z.saleZajeciowe.isEmpty()}">
+                        <p th:with="sala=${z.saleZajeciowe[0]}">
+                            <strong>Sala:</strong>
+                            <span th:text="${sala.saleIdSali.numerSali}">101</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="zajecia-actions">
+                    <div class="badge-zapisany">Zapisany/a</div>
+
+                    <form th:action="@{/zajecia/wypisz}" method="post" style="margin:0;">
+                        <input type="hidden" name="zajeciaId" th:value="${z.id}">
+                        <button type="submit" class="btn-wypisz"
+                                onclick="return confirm('Na pewno chcesz się wypisać z zajęć?');">
+                            Wypisz się
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:if="${mojeZajecia == null or mojeZajecia.isEmpty()}">
+            <p style="text-align: center; color: #666; padding: 40px;">
+                Nie jesteś zapisany/a na żadne zajęcia.<br>
+                <a th:href="@{/zajecia/zapiszSie}" style="color: #4CAF50; text-decoration: none; font-weight: 600;">Sprawdź dostępne zajęcia</a>
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+</body>
+</html>

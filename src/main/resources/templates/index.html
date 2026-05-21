@@ -1,0 +1,73 @@
+    <!DOCTYPE html>
+    <html lang="pl" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Baza Domów Kultury</title>
+
+        <!-- CSS -->
+        <link rel="stylesheet" th:href="@{/style.css}">
+    </head>
+
+    <body>
+
+    <!-- PARALLAX BACKGROUND -->
+    <div class="parallax-bg"></div>
+
+    <!-- NAVBAR -->
+    <nav class="top-nav">
+        <div class="nav-container">
+
+            <div class="nav-left">
+                <a th:href="@{/index}"><img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo"></a>
+                <span class="site-title">Baza Domów Kultury</span>
+            </div>
+
+            <div class="nav-right">
+                <a th:href="@{/login}" class="nav-btn nav-btn-secondary">Zaloguj</a>
+                <a th:href="@{/rejestracja}" class="nav-btn nav-btn-primary">Zarejestruj się</a>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO / LANDING -->
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Witaj w Bazie Domów Kultury</h1>
+            <p>
+                Zarządzaj zajęciami, wydarzeniami i uczestnikami<br>
+                w jednym systemie.
+            </p>
+        </div>
+    </section>
+
+    <script>
+        const bg = document.querySelector('.parallax-bg');
+
+        let targetX = 0, targetY = 0;
+        let currentX = 0, currentY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            const nx = (e.clientX / window.innerWidth - 0.5);
+            const ny = (e.clientY / window.innerHeight - 0.5);
+
+            targetX = nx * 120;   // było 70 → TERAZ BARDZO WIDOCZNE
+            targetY = ny * 120;
+        });
+
+        function animate() {
+            currentX += (targetX - currentX) * 0.07;
+            currentY += (targetY - currentY) * 0.07;
+
+            bg.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scale(1.15)`;
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+
+
+    </body>
+    </html>

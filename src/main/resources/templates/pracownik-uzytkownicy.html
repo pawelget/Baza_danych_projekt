@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Użytkownicy</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo" class="logo">
+            </a>
+            <span class="site-title">Użytkownicy</span>
+        </div>
+        <div class="nav-right">
+            <a th:href="@{/main-pracownik}" class="nav-btn nav-btn-secondary">Powrót</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner" style="width: min(1200px, 96vw);">
+        <h1>Użytkownicy</h1>
+
+        <div class="sql-table-wrap">
+            <table class="sql-table">
+                <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Rola</th>
+                    <th>Imię</th>
+                    <th>Nazwisko</th>
+                    <th>Telefon</th>
+                    <th>Placówka</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="u : ${uzytkownicy}">
+                    <td th:text="${u.email}">email</td>
+                    <td th:text="${u.rola}">ROLE</td>
+
+                    <td th:text="${u.klient != null ? u.klient.imie : '-'}">-</td>
+                    <td th:text="${u.klient != null ? u.klient.nazwisko : '-'}">-</td>
+                    <td th:text="${u.klient != null ? u.klient.numerTelefonu : '-'}">-</td>
+                    <td th:text="${(u.klient != null and u.klient.placowkiIdPlacowki != null) ? u.klient.placowkiIdPlacowki.nazwa : '-'}">-</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

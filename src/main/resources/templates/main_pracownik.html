@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel pracownika</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<div class="parallax-bg"></div>
+
+<nav class="top-nav">
+    <div class="nav-container">
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+            <span class="site-title">Baza Domów Kultury</span>
+        </div>
+
+        <div class="nav-right">
+            <a th:href="@{/logout}" class="nav-btn nav-btn-secondary">Wyloguj</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+
+        <h1>Panel pracownika</h1>
+        <p>Jesteś zalogowany jako <span style="color:#2e7d32;"><b>PRACOWNIK</b></span>.</p>
+
+        <div class="admin-actions">
+            <a th:href="@{/pracownik/uzytkownicy}" class="admin-btn admin-btn-secondary">
+                Pokaż listę użytkowników
+            </a>
+
+            <a th:href="@{/pracownik/klienci}" class="admin-btn admin-btn-secondary">
+                Pokaż listę klientów
+            </a>
+
+            <a th:href="@{/pracownik/zajecia}" class="admin-btn admin-btn-primary">
+                Zarządzaj zajęciami
+            </a>
+
+            <a th:href="@{/pracownik/wydarzenia}" class="admin-btn admin-btn-primary">
+                Zarządzaj wydarzeniami
+            </a>
+        </div>
+
+    </div>
+</section>
+</body>
+</html>

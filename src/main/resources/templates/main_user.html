@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel użytkownika</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<!-- PARALLAX BACKGROUND -->
+<div class="parallax-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="top-nav">
+    <div class="nav-container">
+
+        <!-- LEWA STRONA -->
+        <div class="nav-left">
+            <a th:href="@{/main}">
+                <img th:src="@{/dom_kultury.png}" alt="Logo Domu Kultury" class="logo">
+            </a>
+            <span class="site-title">Baza Domów Kultury</span>
+            <!-- Dropdown: Zajęcia -->
+            <div class="dropdown">
+                <button class="dropdown-toggle">Zajęcia ▼</button>
+                <div class="dropdown-content">
+                    <a th:href="@{/zajecia/zapiszSie}">Zapisz się na zajęcia</a>
+                    <a th:href="@{/zajecia/moje}">Moje zajęcia</a>
+                </div>
+            </div>
+
+            <!-- Dropdown: Wydarzenia -->
+            <div class="dropdown">
+                <button class="dropdown-toggle">Wydarzenia ▼</button>
+                <div class="dropdown-content">
+                    <a th:href="@{/wydarzenia/zapiszSie}">Zapisz się na wydarzenie</a>
+                    <a th:href="@{/wydarzenia/moje}">Moje wydarzenia</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PRAWA STRONA (NAWIGACJA + MENU) -->
+        <div class="nav-right">
+
+            <div class="gear-wrap">
+
+                <div class="gear-trigger">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                         viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83
+                 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65
+                 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65
+                 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2
+                 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0
+                 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65
+                 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2
+                 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0
+                 1.82.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1
+                 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65
+                 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1
+                 2.83 2.83l-.06.06a1.65 1.65 0 0 0
+                 -.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2
+                 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </div>
+
+                <div class="gear-dropdown">
+                    <a th:href="@{/mojeDane}">Moje dane</a>
+                    <a th:href="@{/konto}">Zarządzaj kontem</a>
+                    <a th:href="@{/logout}" class="danger">Wyloguj</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- GŁÓWNA TREŚĆ -->
+<section class="hero">
+    <div th:if="${klient != null}" class="hero-inner">
+
+        <h1>Witaj <span th:text="${klient.imie}"></span></h1>
+        <p>Sprawdź ofertę naszych zajęć i wydarzeń za pomocą zakładek w górnym panelu</p>
+
+    </div>
+</section>
+
+<script>
+    const bg = document.querySelector('.parallax-bg');
+
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        const nx = (e.clientX / window.innerWidth - 0.5);
+        const ny = (e.clientY / window.innerHeight - 0.5);
+
+        targetX = nx * 220;
+        targetY = ny * 220;
+    });
+
+    function animate() {
+        currentX += (targetX - currentX) * 0.09;
+        currentY += (targetY - currentY) * 0.09;
+
+        bg.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) scale(1.15)`;
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+</body>
+</html>
